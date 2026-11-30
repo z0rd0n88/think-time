@@ -32,7 +32,7 @@ python3 ThinkTime/improve-me/scripts/collect_signals.py --days 30 > signals.json
 |---|---|---|
 | `--days N` | 30 | analysis window |
 | `--max-files N` | 250 | transcript cap, newest first |
-| `--repos ...` | paths in `$WEEKLY_WRAPUP_PROJECTS` (default `~/WeeklyWrapup/projects.json`), else a built-in flagship list | override repos scanned |
+| `--repos ...` | paths in `$WEEKLY_WRAPUP_PROJECTS` (default `~/Projects/WeeklyWrapup/projects.json`); exits 1 when that file cannot be read | override repos scanned |
 
 ## The six lenses
 

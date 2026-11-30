@@ -7,7 +7,8 @@ document on stdout so a single reasoning context can rank findings over
 *derived numbers* instead of trying to read 2000+ session transcripts.
 
 The repo list comes from the weekly wrapup's projects.json ($WEEKLY_WRAPUP_PROJECTS,
-default ~/WeeklyWrapup/projects.json); DEFAULT_REPOS applies only when that is absent.
+default ~/Projects/WeeklyWrapup/projects.json). When that file cannot be read the run
+stops with exit 1 rather than auditing a partial list; pass --repos to run without it.
 
     python3 collect_signals.py --days 30 > signals.json
     python3 collect_signals.py --days 90 --repos /home/alex/BotHaus
@@ -31,15 +32,10 @@ from pathlib import Path
 HOME = Path(os.path.expanduser("~"))
 CLAUDE = Path(os.environ.get("CLAUDE_CONFIG_DIR", HOME / ".claude"))
 
-DEFAULT_REPOS = [
-    CLAUDE,
-    HOME / "BotHaus",
-    HOME / "vista-root" / "vbe",
-    HOME / "TradingBots",
-    HOME / "Z0rd0nZords",
-]
 PROJECTS_JSON = Path(
-    os.environ.get("WEEKLY_WRAPUP_PROJECTS", HOME / "WeeklyWrapup" / "projects.json")
+    os.environ.get(
+        "WEEKLY_WRAPUP_PROJECTS", HOME / "Projects" / "WeeklyWrapup" / "projects.json"
+    )
 )
 
 
@@ -47,8 +43,11 @@ def default_repos() -> list[Path]:
     try:
         projects = json.loads(PROJECTS_JSON.read_text())["projects"]
         return [Path(p["path"]) for p in projects]
-    except Exception:
-        return DEFAULT_REPOS
+    except Exception as exc:
+        sys.exit(
+            f"collect_signals: cannot read the repo list at {PROJECTS_JSON} "
+            f"({type(exc).__name__}: {exc}). Set $WEEKLY_WRAPUP_PROJECTS or pass --repos."
+        )
 
 # --------------------------------------------------------------------------
 # TUNABLE — these encode what *you* consider evidence of your own friction.

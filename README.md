@@ -226,7 +226,7 @@ Each skill keeps its `SKILL.md` as a thin orchestration contract. Agent briefs, 
 
 - **One plugin, one marketplace.** The repository root is the marketplace (`thinktime`), and `ThinkTime/` is the only plugin. The marketplace entry name and the manifest name must both stay `think-time`: claude.ai only accepts lowercase letters, numbers and hyphens in a plugin name.
 - **Adding a skill.** Create `ThinkTime/<slug>/` with `skills/<slug>/SKILL.md`, then register that directory in the explicit `skills` array of `ThinkTime/.claude-plugin/plugin.json`. Put the usage hint in the frontmatter `argument-hint`. Do not add a `commands/<slug>.md` wrapper with the skill's name: it shadows the skill (#4); only `versus` keeps a differently named wrapper. Runtime paths use `${CLAUDE_PLUGIN_ROOT}`.
-- **Releasing.** Bump `version` in **both** `ThinkTime/.claude-plugin/plugin.json` and the plugin entry (and `metadata.version`) in `.claude-plugin/marketplace.json` for every shipped change. Both are currently `2.0.0`.
+- **Releasing.** Bump `version` in **both** `ThinkTime/.claude-plugin/plugin.json` and the plugin entry (and `metadata.version`) in `.claude-plugin/marketplace.json` for every shipped change. Both are currently `2.0.1`.
 - **Workflow.** Every tracked change goes through a feature branch and a pull request.
 - **Tests.** The `versus` harness has a stdlib-only runtime. pytest is the only test dependency:
 
