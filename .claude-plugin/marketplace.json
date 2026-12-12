@@ -6,15 +6,15 @@
     "name": "z0rd0n88"
   },
   "metadata": {
-    "description": "Thinking and ideation skills, packaged as one Claude Code plugin.",
-    "version": "2.0.1"
+    "description": "Thinking and ideation skills, packaged as two Claude Code plugins: think-time, which depends on lateral, the lateral thinking toolkit.",
+    "version": "2.1.0"
   },
   "plugins": [
     {
       "name": "think-time",
       "source": "./ThinkTime",
       "description": "Nine skills for ideation, critique, strategic analysis, comparison, hackathon idea generation and judging, and usage reflection.",
-      "version": "2.0.1",
+      "version": "2.1.0",
       "author": {
         "name": "z0rd0n88"
       },
@@ -28,6 +28,26 @@
         "comparison",
         "hackathon",
         "judging"
+      ],
+      "dependencies": [
+        "lateral"
+      ]
+    },
+    {
+      "name": "lateral",
+      "source": "./Lateral",
+      "description": "Lateral thinking toolkit: a router plus eight techniques (random stimulus, provocation, inversion, concept fan, analogy, SCAMPER, six hats, worst idea).",
+      "version": "1.0.0",
+      "author": {
+        "name": "z0rd0n88"
+      },
+      "license": "MIT",
+      "keywords": [
+        "lateral-thinking",
+        "creativity",
+        "brainstorming",
+        "de-bono",
+        "scamper"
       ]
     }
   ]
