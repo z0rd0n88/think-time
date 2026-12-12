@@ -4,15 +4,15 @@
 
 **Multi-agent thinking skills for Claude Code: ideation, critique, judging and benchmarking, built to resist the ways LLMs fool themselves.**
 
-[![Version](https://img.shields.io/badge/version-1.5.1-blue)](.claude-plugin/marketplace.json)
+[![Version](https://img.shields.io/badge/version-2.1.0-blue)](.claude-plugin/marketplace.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-D97757)](https://github.com/z0rd0n88/think-time)
-[![Skills](https://img.shields.io/badge/skills-9-informational)](#skills)
+[![Skills](https://img.shields.io/badge/skills-18-informational)](#skills)
 [![Python](https://img.shields.io/badge/python-stdlib--only-3776AB)](ThinkTime/versus/scripts)
 
 Ask an LLM to "brainstorm ideas" or "judge this plan" in one shot and you get the most probable answer, ranked by a judge that likes its own work. You get the scheduling app, the CRM, the dashboard, each with a confident 8/10. ThinkTime replaces that one shot with **structured pipelines**: independent sub-agents fanned out in parallel, adversarial personas, blind pairwise ranking judged in both orders, live evidence checks with hard thresholds, and fixed output contracts that say plainly when the evidence ran out.
 
-It is one Claude Code plugin with nine skills, distributed through this repository's marketplace.
+This repository's marketplace ships two Claude Code plugins: `think-time` (nine skills) and `lateral` (the [lateral thinking toolkit](#lateral-thinking-toolkit), nine skills). `think-time` declares `lateral` as a plugin dependency, so installing `think-time` installs both.
 
 ---
 
@@ -45,7 +45,7 @@ Generic ideas don't make the shortlist. The ranker names them as the **modal reg
 
 ## Skills
 
-All skills run under the `/think-time:` namespace (`/ThinkTime:` before 2.0.0).
+The nine skills below run under the `/think-time:` namespace (`/ThinkTime:` before 2.0.0). The `lateral` plugin's skills run under `/lateral:`; see [Lateral thinking toolkit](#lateral-thinking-toolkit).
 
 | Skill | Command | What it does | How it works | Use when |
 |---|---|---|---|---|
@@ -58,6 +58,32 @@ All skills run under the `/think-time:` namespace (`/ThinkTime:` before 2.0.0).
 | `swot-analysis` | `/think-time:swot-analysis` | Full SWOT with cross-quadrant strategy | Structured single-agent analysis: four quadrants, then SO/WO/ST/WT pairings, then recommendations that each cite their pairing | Strategic assessment of a product or position |
 | `improve-me` | `/think-time:improve-me` | Audits *how you use* Claude Code | A stdlib Python collector reduces session transcripts, git history and config to ~35 KB of derived signals, then six evidence-cited lenses rank the findings | Monthly self-audit of your harness and habits |
 | `versus` | `/think-time:versus-compare` | Head-to-head benchmark of two skills or two agents | Python CLI: N paired runs in isolated git worktrees, a deterministic gate plus a grader, a blind comparator, Wilson intervals and a sign test | Choosing between two prompt or agent designs on evidence |
+
+### Lateral thinking toolkit
+
+The separate `lateral` plugin (`Lateral/`, version 1.0.0) is a router plus eight techniques for when you are stuck or every idea feels the same. `think-time` depends on it, so `claude plugin install think-time@thinktime` installs and enables both. You can also install it alone with `claude plugin install lateral@thinktime`.
+
+| Skill | Command | Technique |
+|---|---|---|
+| `lateral` | `/lateral:lateral` | Router: diagnoses the symptom and picks a technique |
+| `random-stimulus` | `/lateral:random-stimulus` | Force-fit a random object onto the problem (de Bono) |
+| `provocation` | `/lateral:provocation` | Po: a deliberately absurd statement, then extract movement (de Bono) |
+| `inversion` | `/lateral:inversion` | Flip each assumption behind the current approach |
+| `concept-fan` | `/lateral:concept-fan` | Climb to the concept, then fan out alternatives (de Bono) |
+| `analogy` | `/lateral:analogy` | Transplant mechanisms from a structurally similar distant domain |
+| `scamper` | `/lateral:scamper` | Seven transformations of one existing idea (Bob Eberle) |
+| `six-hats` | `/lateral:six-hats` | Six enforced perspectives on one decision (de Bono) |
+| `worst-idea` | `/lateral:worst-idea` | Design the worst solutions, then invert them |
+
+**Provenance.** These skills are not original to this repository. They are independent implementations of published techniques by Edward de Bono (*Lateral Thinking*, *Po*, *Serious Creativity*, *Six Thinking Hats*), Bob Eberle (SCAMPER), William J.J. Gordon (Synectics) and others. Each `SKILL.md` names its source. Six Thinking Hats® is a registered trademark of the de Bono Group; the `six-hats` skill is an independent educational implementation, not affiliated with or endorsed by the de Bono Group. The skills moved here unchanged from `z0rd0n88/my-skills`, where they were the `zord-lateral` plugin.
+
+**Migrating from `zord-lateral`.** Uninstall `zord-lateral`, then install `lateral` (or `think-time`) from this marketplace. Skill names change from `zord-lateral:<skill>` to `lateral:<skill>`.
+
+```bash
+claude plugin uninstall zord-lateral@my-skills
+claude plugin marketplace add z0rd0n88/think-time
+claude plugin install think-time@thinktime   # pulls in lateral
+```
 
 ---
 
@@ -198,9 +224,13 @@ Each skill's own README has the full flag reference.
 
 ```text
 .
-├── .claude-plugin/marketplace.json     # marketplace "thinktime" → plugin "think-time"
+├── .claude-plugin/marketplace.json     # marketplace "thinktime" → plugins "think-time" and "lateral"
 ├── AGENTS.md                           # repository rules for contributors and agents
-└── ThinkTime/                          # the plugin
+├── Lateral/                            # plugin "lateral" (dependency of think-time)
+│   ├── .claude-plugin/plugin.json      # explicit skill arrays
+│   └── <skill>/skills/<skill>/         # lateral, analogy, concept-fan, inversion, provocation,
+│                                       # random-stimulus, scamper, six-hats, worst-idea
+└── ThinkTime/                          # plugin "think-time"
     ├── .claude-plugin/plugin.json      # sole plugin manifest; explicit skill/command arrays
     ├── idea-nebula/                    # each skill: README, skills/<name>/SKILL.md
     │   └── skills/idea-nebula/references/   # briefs loaded only at run time
@@ -224,9 +254,9 @@ Each skill keeps its `SKILL.md` as a thin orchestration contract. Agent briefs, 
 
 ## Development
 
-- **One plugin, one marketplace.** The repository root is the marketplace (`thinktime`), and `ThinkTime/` is the only plugin. The marketplace entry name and the manifest name must both stay `think-time`: claude.ai only accepts lowercase letters, numbers and hyphens in a plugin name.
-- **Adding a skill.** Create `ThinkTime/<slug>/` with `skills/<slug>/SKILL.md`, then register that directory in the explicit `skills` array of `ThinkTime/.claude-plugin/plugin.json`. Put the usage hint in the frontmatter `argument-hint`. Do not add a `commands/<slug>.md` wrapper with the skill's name: it shadows the skill (#4); only `versus` keeps a differently named wrapper. Runtime paths use `${CLAUDE_PLUGIN_ROOT}`.
-- **Releasing.** Bump `version` in **both** `ThinkTime/.claude-plugin/plugin.json` and the plugin entry (and `metadata.version`) in `.claude-plugin/marketplace.json` for every shipped change. Both are currently `2.0.1`.
+- **Two plugins, one marketplace.** The repository root is the marketplace (`thinktime`). `ThinkTime/` is the `think-time` plugin and `Lateral/` is the `lateral` plugin; `think-time` lists `lateral` in its `dependencies` (bare names resolve in the same marketplace). Plugins are siblings, never nested. Each marketplace entry name must match its manifest name (`think-time`, `lateral`): claude.ai only accepts lowercase letters, numbers and hyphens in a plugin name.
+- **Adding a skill.** Create `ThinkTime/<slug>/` (or `Lateral/<slug>/` for a lateral technique, registered in `Lateral/.claude-plugin/plugin.json`) with `skills/<slug>/SKILL.md`, then register that directory in the explicit `skills` array of `ThinkTime/.claude-plugin/plugin.json`. Put the usage hint in the frontmatter `argument-hint`. Do not add a `commands/<slug>.md` wrapper with the skill's name: it shadows the skill (#4); only `versus` keeps a differently named wrapper. Runtime paths use `${CLAUDE_PLUGIN_ROOT}`.
+- **Releasing.** Bump `version` in **both** `ThinkTime/.claude-plugin/plugin.json` and the plugin entry (and `metadata.version`) in `.claude-plugin/marketplace.json` for every shipped change. `think-time` is currently `2.1.0` and `lateral` is `1.0.0`; the same rule applies to `Lateral/.claude-plugin/plugin.json`.
 - **Workflow.** Every tracked change goes through a feature branch and a pull request.
 - **Tests.** The `versus` harness has a stdlib-only runtime. pytest is the only test dependency:
 

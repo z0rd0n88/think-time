@@ -1,0 +1,30 @@
+{
+  "name": "lateral",
+  "description": "Lateral thinking toolkit for Claude Code: a router plus eight techniques (random stimulus, provocation, inversion, concept fan, analogy, SCAMPER, six hats, worst idea) for when you are stuck or ideas all feel the same.",
+  "version": "1.0.0",
+  "author": {
+    "name": "z0rd0n88"
+  },
+  "homepage": "https://github.com/z0rd0n88/think-time",
+  "repository": "https://github.com/z0rd0n88/think-time",
+  "license": "MIT",
+  "keywords": [
+    "lateral-thinking",
+    "creativity",
+    "brainstorming",
+    "de-bono",
+    "scamper"
+  ],
+  "skills": [
+    "./lateral/skills",
+    "./analogy/skills",
+    "./concept-fan/skills",
+    "./inversion/skills",
+    "./provocation/skills",
+    "./random-stimulus/skills",
+    "./scamper/skills",
+    "./six-hats/skills",
+    "./worst-idea/skills"
+  ],
+  "hooks": []
+}
