@@ -7,7 +7,7 @@ document on stdout so a single reasoning context can rank findings over
 *derived numbers* instead of trying to read 2000+ session transcripts.
 
 The repo list comes from the weekly wrapup's projects.json ($WEEKLY_WRAPUP_PROJECTS,
-default ~/Projects/WeeklyWrapup/projects.json). When that file cannot be read the run
+default ~/projects/WeeklyWrapup/projects.json). When that file cannot be read the run
 stops with exit 1 rather than auditing a partial list; pass --repos to run without it.
 
     python3 collect_signals.py --days 30 > signals.json
@@ -34,7 +34,7 @@ CLAUDE = Path(os.environ.get("CLAUDE_CONFIG_DIR", HOME / ".claude"))
 
 PROJECTS_JSON = Path(
     os.environ.get(
-        "WEEKLY_WRAPUP_PROJECTS", HOME / "Projects" / "WeeklyWrapup" / "projects.json"
+        "WEEKLY_WRAPUP_PROJECTS", HOME / "projects" / "WeeklyWrapup" / "projects.json"
     )
 )
 
