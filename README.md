@@ -147,6 +147,7 @@ Three of the panelists sit on one risk axis (cautious, balanced, shipper). They 
 flowchart TD
     Q{"What do you have?"}
     Q -->|"A topic, no ideas"| A["idea-nebula<br/>or idea-panel"]
+    Q -->|"A side project or free tool, no ideas"| H["idea-nebula-product"]
     Q -->|"A hackathon, no idea"| B["hackathon-idea-nebula"]
     B -->|"same RULES AND CONSTRAINTS block"| C["hackathon-judge"]
     Q -->|"One idea + event rules"| C
@@ -194,6 +195,7 @@ Every skill except `improve-me` prints its options with `-h`:
 # Ideation
 /think-time:idea-nebula developer tooling for Claude Code plugin authors --wild 2
 /think-time:idea-nebula compliance automation --founder "ex-auditor, no coding background" --banlist
+/think-time:idea-nebula-product tools for people learning to cook at home
 /think-time:idea-panel loyalty rewards for indie coffee shops --panel-size 3
 
 # Decisions
@@ -216,7 +218,7 @@ cd ThinkTime/versus
 python3 scripts/cli.py run cand-a.md cand-b.md --fixture readonly-reviewer-diff-audit --quick --dry-run
 ```
 
-Each skill's own README has the full flag reference.
+For a skill's full list of flags, run it with `--help`. For `improve-me`, see [its README](ThinkTime/improve-me/README.md).
 
 ---
 
@@ -234,6 +236,7 @@ Each skill's own README has the full flag reference.
     ├── .claude-plugin/plugin.json      # sole plugin manifest; explicit skill/command arrays
     ├── idea-nebula/                    # each skill: README, skills/<name>/SKILL.md
     │   └── skills/idea-nebula/references/   # briefs loaded only at run time
+    ├── idea-nebula-product/
     ├── idea-panel/
     ├── hackathon-idea-nebula/
     ├── hackathon-judge/
@@ -265,7 +268,7 @@ Each skill keeps its `SKILL.md` as a thin orchestration contract. Agent briefs, 
   python3 -m pytest tests/ -q
   ```
 
-  Some harness tests use a dev-only fixture (`dev/fixtures/dev-noop`) that is not part of this repository, so they fail on a fresh clone.
+  Some harness tests use a dev-only fixture (`dev/fixtures/dev-noop`) that is not part of this repository, so they are skipped on a fresh clone.
 
 ## License
 
